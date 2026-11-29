@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bunga Dahlia</title>
+<style>
+:root{
+  --bg:#f7edf0; --ink:#4a2a38; --glow:rgba(255,120,165,.32); --soil:rgba(90,45,60,.28);
+    --u:min(0.13vh,0.3vw);
+      box-sizing:border-box;
+        padding-top:env(safe-area-inset-top,0px);
+          padding-bottom:env(safe-area-inset-bottom,0px);
+            color-scheme:light;
+            }
+            @media (prefers-color-scheme:dark){
+              :root:not([data-theme="light"]){--bg:#1c1324;--ink:#f1d9e3;--glow:rgba(255,110,160,.28);--soil:rgba(0,0,0,.55);color-scheme:dark}
+              }
+              :root[data-theme="dark"]{--bg:#1c1324;--ink:#f1d9e3;--glow:rgba(255,110,160,.28);--soil:rgba(0,0,0,.55);color-scheme:dark}
+              *,*::before,*::after{box-sizing:border-box}
+              html,body{height:100%;margin:0}
+              body{background:var(--bg);color:var(--ink);font-family:Georgia,"Times New Roman",serif}
+              .stage{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(16*var(--u));overflow:hidden}
+
+              .plant{position:relative;width:calc(260*var(--u));height:calc(540*var(--u));transform-origin:50% 100%;animation:sway 7s ease-in-out 2.6s infinite}
+              .plant::before{content:"";position:absolute;left:50%;top:calc(130*var(--u));width:calc(440*var(--u));height:calc(440*var(--u));margin:calc(-220*var(--u)) 0 0 calc(-220*var(--u));background:radial-gradient(circle,var(--glow),transparent 62%)}
+
+              .ground{position:absolute;left:50%;bottom:calc(6*var(--u));width:calc(210*var(--u));height:calc(30*var(--u));margin-left:calc(-105*var(--u));border-radius:50%;background:radial-gradient(ellipse,var(--soil),transparent 70%)}
+
+              .stem{position:absolute;left:50%;top:calc(130*var(--u));width:calc(10*var(--u));height:calc(390*var(--u));margin-left:calc(-5*var(--u));border-radius:calc(5*var(--u));background:linear-gradient(90deg,#2b5f35,#58a158 50%,#2b5f35);transform-origin:50% 100%;animation:grow .9s ease-out both}
+
+              .leaf{position:absolute;width:calc(100*var(--u));height:calc(50*var(--u));animation:leaf .8s ease-out .6s both}
+              .leaf.r{left:calc(50% + 3*var(--u));top:calc(310*var(--u));border-radius:100% 0 100% 0;background:linear-gradient(135deg,#76c46a,#2f6b3a);transform-origin:0 100%;--r:-10deg;transform:rotate(var(--r))}
+              .leaf.l{right:calc(50% + 3*var(--u));top:calc(380*var(--u));width:calc(84*var(--u));height:calc(42*var(--u));border-radius:0 100% 0 100%;background:linear-gradient(225deg,#76c46a,#2f6b3a);transform-origin:100% 100%;--r:10deg;transform:rotate(var(--r));animation-delay:.8s}
+
+              .flower{position:absolute;left:50%;top:calc(130*var(--u));width:0;height:0;filter:drop-shadow(0 calc(6*var(--u)) calc(8*var(--u)) rgba(150,20,70,.3))}
+              .layer{position:absolute;left:0;top:0;width:0;height:0}
+              .layer span{
+                position:absolute;left:calc(var(--w)/-2);top:calc(-1*var(--l));width:var(--w);height:var(--l);
+                  transform-origin:50% 100%;
+                    border-radius:50% 50% 50% 50%/78% 78% 22% 22%;
+                      background:linear-gradient(to top,var(--c1),var(--c2));
+                        box-shadow:inset 0 0 calc(12*var(--u)) rgba(255,255,255,.28);
+                          --a:calc(var(--i)*var(--step) + var(--o,0deg));
+                            transform:rotate(var(--a));
+                              animation:bloom 1.4s cubic-bezier(.2,.8,.2,1) both;
+                                animation-delay:calc(var(--d) + var(--i)*50ms);
+                                }
+                                .layer span::after{content:"";position:absolute;left:50%;bottom:8%;width:1.5px;height:62%;background:rgba(255,255,255,.35);transform:translateX(-50%)}
+                                .l1{--l:calc(128*var(--u));--w:calc(58*var(--u));--step:30deg;--c1:#e23a78;--c2:#ffb8cd;--d:1.4s}
+                                .l2{--l:calc(100*var(--u));--w:calc(50*var(--u));--step:30deg;--o:15deg;--c1:#c92a6c;--c2:#ff8fb3;--d:1.1s}
+                                .l3{--l:calc(68*var(--u));--w:calc(38*var(--u));--step:36deg;--c1:#a41b58;--c2:#ee5f99;--d:.8s}
+
+                                .core{
+                                  position:absolute;left:calc(-27*var(--u));top:calc(-27*var(--u));width:calc(54*var(--u));height:calc(54*var(--u));border-radius:50%;
+                                    background:
+                                        radial-gradient(circle,#7a3f06 18%,transparent 21%) 0 0/calc(9*var(--u)) calc(9*var(--u)),
+                                            radial-gradient(circle at 38% 32%,#fff2a8,#f5b82e 55%,#c9811a);
+                                              box-shadow:inset 0 calc(-3*var(--u)) calc(6*var(--u)) rgba(120,60,0,.45);
+                                                animation:pop .8s cubic-bezier(.2,.8,.2,1) .7s both;
+                                                }
+
+                                                .caption{margin:0;font-style:italic;font-size:1rem;letter-spacing:.01em;opacity:.75;text-align:center;padding:0 1rem}
+
+                                                @keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+                                                @keyframes leaf{from{transform:scale(0) rotate(var(--r))}to{transform:scale(1) rotate(var(--r))}}
+                                                @keyframes bloom{from{transform:rotate(calc(var(--a) - 45deg)) scale(0);opacity:0}to{transform:rotate(var(--a)) scale(1);opacity:1}}
+                                                @keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+                                                @keyframes sway{0%,100%{transform:rotate(0)}25%{transform:rotate(1.4deg)}75%{transform:rotate(-1.4deg)}}
+                                                @media (prefers-reduced-motion:reduce){
+                                                  .plant,.stem,.leaf,.layer span,.core{animation:none}
+                                                  }
+                                                  </style>
+                                                  </head>
+                                                  <body>
+                                                  <main class="stage">
+                                                    <div class="plant" role="img" aria-label="Bunga dahlia merah muda dengan batang hijau dan dua daun">
+                                                        <div class="ground"></div>
+                                                            <div class="stem"></div>
+                                                                <i class="leaf r"></i>
+                                                                    <i class="leaf l"></i>
+                                                                        <div class="flower">
+                                                                              <div class="layer l1">
+                                                                                      <span style="--i:0"></span><span style="--i:1"></span><span style="--i:2"></span><span style="--i:3"></span>
+                                                                                              <span style="--i:4"></span><span style="--i:5"></span><span style="--i:6"></span><span style="--i:7"></span>
+                                                                                                      <span style="--i:8"></span><span style="--i:9"></span><span style="--i:10"></span><span style="--i:11"></span>
+                                                                                                            </div>
+                                                                                                                  <div class="layer l2">
+                                                                                                                          <span style="--i:0"></span><span style="--i:1"></span><span style="--i:2"></span><span style="--i:3"></span>
+                                                                                                                                  <span style="--i:4"></span><span style="--i:5"></span><span style="--i:6"></span><span style="--i:7"></span>
+                                                                                                                                          <span style="--i:8"></span><span style="--i:9"></span><span style="--i:10"></span><span style="--i:11"></span>
+                                                                                                                                                </div>
+                                                                                                                                                      <div class="layer l3">
+                                                                                                                                                              <span style="--i:0"></span><span style="--i:1"></span><span style="--i:2"></span><span style="--i:3"></span>
+                                                                                                                                                                      <span style="--i:4"></span><span style="--i:5"></span><span style="--i:6"></span><span style="--i:7"></span>
+                                                                                                                                                                              <span style="--i:8"></span><span style="--i:9"></span>
+                                                                                                                                                                                    </div>
+                                                                                                                                                                                          <div class="core"></div>
+                                                                                                                                                                                              </div>
+                                                                                                                                                                                                </div>
+                                                                                                                                                                                                  <p class="caption">Selamat Pagi kak Cahaya Yang Cantik :> </p>
+                                                                                                                                                                                                  </main>
+                                                                                                                                                                                                  </body>
+                                                                                                                                                                                                  </html>
+                                                                                                                                                                                                  
